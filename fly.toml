@@ -1,0 +1,14 @@
+# `fly launch --no-deploy` names the app and picks a region: it rewrites the first two lines.
+app = "logika-starter"
+primary_region = "iad"
+
+[env]
+  PORT = "3000"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  # A stopped machine is sent SIGINT, and the enhancer ends its instance cleanly before it goes.
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
